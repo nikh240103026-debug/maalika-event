@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Poppins:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+@page{size:1080px 1350px;margin:0}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{width:1080px}
+.page{width:1080px;height:1350px;position:relative;overflow:hidden;break-after:page;text-align:center;background:#f7f3ec;color:#2a1a12}
+.a{position:absolute;left:0;right:0}
+img{position:absolute;object-fit:cover;display:block}
+svg{position:absolute;left:0;top:0}
+.brand{font:600 20px Poppins;letter-spacing:12px;color:#7a3b22}
+.title{font:italic 500 82px 'Cormorant Garamond';line-height:1}
+.hi{font:36px 'Rozha One';color:#7a3b22}
+.cap{position:absolute;font:700 28px 'Cormorant Garamond';white-space:nowrap}
+.cap b{font:600 19px Poppins;color:#b0561f;letter-spacing:1px;margin-right:12px}
+.price{display:inline-block;margin-top:2px;padding:0 14px;background:#6b1f2e;color:#f7f3ec;font:600 17px/25px Poppins}
+.cap{line-height:1.05}
+.foot{font:400 17px Poppins;color:#8a7568}
+</style></head><body><div id="pages"></div><script src="../assets/js/catalogue-data.js"></script><script>
+const T=(y,cls,t,css='')=>`<div class="a ${cls}" style="top:${y}px;${css}">${t}</div>`;
+const C='#7a3b22',G='#b8892f';
+const S=c=>`<svg width="1080" height="1350">${c}</svg>`;
+const dia=(x,y,r,c)=>`<path d="M${x} ${y-r} L${x+r} ${y} L${x} ${y+r} L${x-r} ${y}Z" fill="${c}"/>`;
+const bud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${G}" stroke-width="1.6"><path d="M0 0 C-9 -9 -5 -19 0 -26 C5 -19 9 -9 0 0Z" fill="${G}"/><path d="M-2 0 C-20 -2 -23 -13 -22 -18 C-12 -17 -5 -10 -2 0Z M2 0 C20 -2 23 -13 22 -18 C12 -17 5 -10 2 0Z"/></g>`;
+function rosette(cx,cy,r,o){let s=`<g transform="translate(${cx} ${cy})" fill="none" stroke="${G}" stroke-width="1.3" opacity="${o}">`;for(let i=0;i<24;i++)s+=`<path transform="rotate(${i*15})" d="M0 ${-r*.5} C${r*.13} ${-r*.66} ${r*.09} ${-r*.86} 0 ${-r} C${-r*.09} ${-r*.86} ${-r*.13} ${-r*.66} 0 ${-r*.5}"/><circle transform="rotate(${i*15+7.5})" cy="${-r*.9}" r="${r*.018}" fill="${G}"/>`;for(const k of[.2,.34,.46,.5,1.06,1.1])s+=`<circle r="${r*k}"/>`;return s+'</g>'}
+function deco(){let s=rosette(0,0,230,.3)+rosette(1080,0,230,.3)+rosette(0,1350,230,.3)+rosette(1080,1350,230,.3);
+s+=`<rect x="20" y="20" width="1040" height="1310" fill="none" stroke="${C}" stroke-width="2"/><rect x="29" y="29" width="1022" height="1292" fill="none" stroke="${G}" stroke-width="1"/>`;
+for(const[x,y] of[[29,29],[1051,29],[29,1321],[1051,1321]])s+=dia(x,y,15,C)+dia(x,y,7,'#f7f3ec')+dia(x,y,3,G);
+for(const x of[52,1028]){s+=`<line x1="${x}" y1="250" x2="${x}" y2="1100" stroke="${G}" stroke-width="1"/>`;for(let y=250;y<=1100;y+=34)s+=(y-250)%170===0?dia(x,y,10,C)+dia(x,y,4,'#f7f3ec'):`<circle cx="${x}" cy="${y}" r="3.5" fill="${G}"/>`;s+=bud(x,238,.7)+`<g transform="translate(${x} 1112) rotate(180)">${bud(0,0,.7)}</g>`}
+return S(s)}
+const divider=(y,w)=>S(`<g stroke="${G}" stroke-width="1.4"><line x1="${540-w}" y1="${y}" x2="508" y2="${y}"/><line x1="572" y1="${y}" x2="${540+w}" y2="${y}"/></g>`+bud(540,y+9,.85)+dia(540-w,y,5,C)+dia(540+w,y,5,C)+dia(498,y,4,C)+dia(582,y,4,C));
+function frame(x,y,w,h,top){let s='';for(const[o,c,sw] of[[7,C,2],[13,G,1]])s+=`<rect x="${x-o}" y="${y-o}" width="${w+2*o}" height="${h+2*o}" fill="none" stroke="${c}" stroke-width="${sw}"/>`;
+for(const px of[x-13,x+w+13])for(const py of[y-13,y+h+13])s+=dia(px,py,9,C)+dia(px,py,3.5,'#f7f3ec');return S(s+(top?bud(x+w/2,y-14,.8):''))}
+function crown(x,y,w){const m=x+w/2,b=y-18;let s='';for(const[d,c,sw] of[[0,C,2.2],[9,G,1.1]]){const yy=b-d;s+=`<path fill="none" stroke="${c}" stroke-width="${sw}" d="M${x-13} ${yy} Q${x+w*.06} ${yy-30} ${x+w*.17} ${yy-24} Q${x+w*.22} ${yy-52} ${x+w*.36} ${yy-46} Q${m-w*.05} ${yy-50} ${m} ${yy-76} Q${m+w*.05} ${yy-50} ${x+w*.64} ${yy-46} Q${x+w*.78} ${yy-52} ${x+w*.83} ${yy-24} Q${x+w*.94} ${yy-30} ${x+w+13} ${yy}"/>`}return S(s+bud(m,b-85,.9))}
+const I=(k,x,y,w,top=true)=>`<img src="../assets/catalogue/${k}" style="left:${x}px;top:${y}px;width:${w}px;height:${w*1.25}px;object-fit:contain">`+frame(x,y,w,w*1.25,top);
+const P=[];const page=h=>P.push(`<section class="page">${deco()}${h}</section>`);
+const foot=()=>T(1293,'foot',`Design concepts, customised to your space &nbsp;·&nbsp; Call / WhatsApp 62025 40010 &nbsp;·&nbsp; ${P.length+1}`);
+const head=(en,hi)=>T(46,'brand','MAALIKA EVENT')+T(72,'title',en,'font-size:70px')+T(150,'hi',hi,'font-size:30px')+divider(205,250);
+/* cover */
+page(T(42,'brand','MAALIKA EVENT','font-size:23px')+crown(235,205,610)+I('feature-1.jpg',235,205,610)+T(990,'title','Utsav','font-size:138px')+divider(1145,330)+T(1166,'','THE DECORATION CATALOGUE','font:600 23px Poppins;letter-spacing:9px;color:#7a3b22')+T(1215,'','Patna &nbsp;·&nbsp; 62025 40010 &nbsp;·&nbsp; @maalikaevent',"font:500 33px 'Cormorant Garamond'")+T(1272,'foot','Weddings / Festivals / Business'));
+/* about */
+page(head('Namaste','नमस्ते')+crown(290,332,500)+I('feature-2.jpg',290,332,500)
++T(990,'',"Maalika Event is a decoration and event<br>planner and manager in Patna.","font:500 42px/1.3 'Cormorant Garamond'")
++T(1120,'',"Every design is customised to your occasion,<br>your space and your budget.",'font:400 23px/1.6 Poppins;color:#5c463a')+divider(1222,330)
++T(1260,'foot',"The pictures in this catalogue are design concepts. Flowers, colours and sizes are finalised with you."));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function sheet(sec,items){let h=head(esc(sec.title),esc(sec.hi||''));const big=items.length<3;
+const pos=big?[[88,420],[562,420]]:[[145,232],[585,232],[145,760],[585,760]],w=big?430:350;
+items.forEach(({code,name,price,img},i)=>{const[x,y]=pos[i];h+=(big?crown(x,y,w):'')+I(img,x,y,w,big)+`<div class="cap" style="left:${x}px;width:${w}px;top:${big?978:y+w*1.25+15}px"><b>${esc(code)}</b>${esc(name)}<br><span class="price">${esc(price||'Price on request')}</span></div>`});
+page(h+(big?divider(1090,380)+S(rosette(540,1185,75,.8)):'')+foot())}
+window.CATALOGUE.sections.forEach(sec=>{for(let i=0;i<sec.items.length;i+=4)sheet(sec,sec.items.slice(i,i+4))});
+/* book */
+const steps=['Choose a design and note its code','Call or WhatsApp us with the code','Tell us your date, place and space size','We confirm the design and price with you'];
+page(head('Book Your Date','अभी बुक करें')+steps.map((s,i)=>T(258+i*72,'',`<span style="font:600 21px Poppins;color:#b0561f;margin-right:18px">0${i+1}</span>${s}`,"font:500 38px 'Cormorant Garamond'")).join('')
++crown(364,670,352)+I('feature-3.jpg',364,670,352)+T(1135,'','62025 40010',"font:700 76px/1 'Cormorant Garamond';color:#7a3b22")+T(1228,'','Instagram @maalikaevent &nbsp;·&nbsp; Facebook Maalika Event','font:500 23px Poppins')+T(1275,'foot','Patna'));
+const n=location.hash.slice(1);document.getElementById('pages').innerHTML=n?P[n-1]:P.join('');
+</script></body></html>

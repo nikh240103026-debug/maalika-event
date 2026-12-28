@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- This page holds a GitHub key, so it may only run its own scripts and talk to GitHub. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Catalogue Admin | Maalika Event</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&family=Poppins:wght@900&display=swap">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Catalogue Admin</h1>
+    <a href="catalogue.html" target="_blank" rel="noopener">View catalogue</a>
+    <button type="button" id="signout" hidden>Sign out</button>
+  </header>
+
+  <main>
+    <form id="signin" class="card">
+      <h2>Sign in</h2>
+      <p>Paste your GitHub access key. Create it at
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>:
+        choose only the <b>maalika-event</b> repository, and set <b>Contents</b> to <b>Read and write</b>.</p>
+      <label>Access key <input id="token" type="password" autocomplete="off" required></label>
+      <label class="check"><input id="remember" type="checkbox"> Remember on this device (only your own phone or computer)</label>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+
+    <div id="editor" hidden>
+      <div id="sections"></div>
+      <form id="new-section" class="card">
+        <h2>New section</h2>
+        <div class="row">
+          <label>Name <input name="title" required maxlength="40" placeholder="Haldi & Mehendi"></label>
+          <label>Hindi name (optional) <input name="hi" maxlength="40" placeholder="हल्दी एवं मेहंदी"></label>
+          <label>Code letter <input name="prefix" required maxlength="1" pattern="[A-Za-z]" placeholder="M"></label>
+        </div>
+        <button type="submit">Add section</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="publish" id="publish-bar" hidden>
+    <p id="status" role="status"></p>
+    <button type="button" class="primary" id="publish" disabled>Publish changes</button>
+  </footer>
+
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

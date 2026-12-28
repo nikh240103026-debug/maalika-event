@@ -1,0 +1,29 @@
+* { box-sizing: border-box; margin: 0; }
+body { background: #f8f4ec; color: #1f1c18; font: 400 16px/1.55 Jost, Arial, sans-serif; padding-bottom: 110px; }
+h1, h2 { font-family: "Cormorant Garamond", serif; font-weight: 600; }
+a { color: #1d3428; }
+[hidden] { display: none !important; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 20px; background: #1d3428; color: #f8f4ec; }
+.top h1 { font-size: 1.6rem; margin-right: auto; }
+.top a { color: #f8f4ec; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+.card { background: #fbf8f2; border: 1px solid #e3d6c1; border-radius: 8px; padding: 20px; margin-bottom: 24px; display: grid; gap: 14px; }
+label { display: grid; gap: 4px; font-size: 0.82rem; color: #4a443b; }
+label.check { display: flex; align-items: center; gap: 8px; }
+input[type=text], input[type=password], input:not([type]) { font: inherit; width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #c9bda6; border-radius: 4px; background: #fff; }
+button, .button { font: 500 0.9rem Jost, Arial, sans-serif; min-height: 42px; padding: 8px 16px; border: 1px solid #1d3428; border-radius: 4px; background: transparent; color: #1d3428; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.top button { color: #f8f4ec; border-color: #f8f4ec; }
+button.primary { background: #1d3428; color: #f8f4ec; }
+button.danger { color: #6b1f2e; border-color: #6b1f2e; }
+button:disabled { opacity: 0.4; cursor: default; }
+.row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); align-items: end; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.designs { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.design { border: 1px solid #e3d6c1; border-radius: 6px; padding: 10px; display: grid; gap: 8px; align-content: start; background: #fff; }
+.design img { width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: #f1e9dc; }
+.code { font-size: 0.75rem; letter-spacing: 0.2em; color: #8a6c36; }
+.upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.upload:focus-within { outline: 2px solid #b0915a; }
+.publish { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 14px 20px; background: #fff; border-top: 1px solid #e3d6c1; }
+.publish p { font-size: 0.9rem; }
+.publish button { flex: none; }

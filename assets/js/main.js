@@ -49,7 +49,7 @@
   }
 
   function onScrollHeader() {
-    header.classList.toggle("is-solid", window.scrollY > 40);
+    header.classList.toggle("is-solid", window.scrollY > 40 || body.hasAttribute("data-solid-header"));
   }
   onScrollHeader();
   window.addEventListener("scroll", onScrollHeader, { passive: true });

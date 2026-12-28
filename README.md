@@ -52,3 +52,15 @@ assets/img/           optimised WebP images (800px + large versions) and og-imag
 
 To change the WhatsApp number, update the `wa.me` links in `index.html` and
 `WHATSAPP_NUMBER` at the top of `assets/js/main.js`.
+
+## Design catalogue
+
+`catalogue.html` and the downloadable PDF both read `assets/js/catalogue-data.js`.
+
+Manage it at `admin.html` (not linked from the site): add, change or remove photos, set
+prices, and create sections. Sign in with a GitHub fine-grained access token limited to
+this repository, with **Contents: Read and write**. **Publish changes** makes one commit;
+GitHub Actions then rebuilds the PDF and redeploys the site in a few minutes.
+
+Never paste the token into a chat or a file. If a device is lost, delete the token on GitHub.
+Pull before editing this folder by hand, because the admin page commits straight to `main`.
