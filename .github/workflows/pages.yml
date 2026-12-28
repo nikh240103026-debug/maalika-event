@@ -23,6 +23,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Rebuild catalogue PDF
+        continue-on-error: true
+        run: >
+          timeout 180 google-chrome --headless=new --disable-gpu --allow-file-access-from-files --no-pdf-header-footer
+          --virtual-time-budget=40000 --print-to-pdf="$PWD/assets/catalogue/Maalika-Event-Catalogue.pdf"
+          "file://$PWD/tools/catalogue-print.html"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload website
