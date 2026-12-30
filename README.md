@@ -64,3 +64,8 @@ GitHub Actions then rebuilds the PDF and redeploys the site in a few minutes.
 
 Never paste the token into a chat or a file. If a device is lost, delete the token on GitHub.
 Pull before editing this folder by hand, because the admin page commits straight to `main`.
+
+## 3D tour
+
+`tour.html` shows two 360-degree views from `assets/tour/` (`assets/js/tour.js`).
+They are computer-rendered design concepts; to update them, replace the two JPG files.
